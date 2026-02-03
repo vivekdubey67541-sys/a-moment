@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Until i meet my baby 💋</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 2.5rem;
+    }
+
+    .sub {
+      font-size: 1.2rem;
+      margin: 10px 20px;
+      opacity: 0.95;
+    }
+
+    #countdown {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin: 25px 0;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    .dynamic-text {
+      font-size: 1.1rem;
+      margin: 10px 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      padding: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08);
+    }
+
+    .unlock {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.3rem;
+    }
+
+    .unlock button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      background: white;
+      color: #ff4f81;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .final {
+      display: none;
+      font-size: 2.4rem;
+      margin: 50px 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+      color: rgba(255,255,255,0.85);
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Until I meet my baby 💕</h1>
+  <div class="sub">distance tried but we fought harder ❤️</div>
+
+  <div id="countdown">Loading...</div>
+
+  <div class="dynamic-text" id="dynamicText">
+    Somewhere between FaceTime calls and missed hugs… this moment was waiting 🥺
+  </div>
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <img src="image1.jpg">
+    <img src="image2.jpg">
+    <img src="image3.jpg">
+    <img src="image4.jpg">
+  </div>
+
+  <!-- UNLOCK -->
+  <div class="unlock" id="unlockSection">
+    💋 Ready? One last thing…
+    <br>
+    <button onclick="unlockKiss()">Tap to unlock the kiss</button>
+  </div>
+
+  <!-- FINAL -->
+  <div class="final" id="finalMessage">
+    💋 I waited six months for this kiss 💋<br><br>
+    Come here… it’s finally us ❤️
+  </div>
+
+  <script>
+    const targetTime = new Date();
+    targetTime.setHours(23, 15, 0, 0); // 11:15 PM
+
+    const messages = [
+      "I swear time never moved this slow 😩",
+      "Every second… I imagine your smile 😍",
+      "We survived distance. That’s powerful ❤️",
+      "10/10 worth the wait. You’ll see 😏",
+      "Okay… my heart is racing now 🫠"
+    ];
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("unlockSection").style.display = "block";
+        startHearts();
+        return;
+      }
+
+      const minutes = Math.floor(diff / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        `${minutes}m ${seconds}s`;
+
+      document.getElementById("dynamicText").innerText =
+        messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    setInterval(updateCountdown, 2000);
+    updateCountdown();
+
+    function unlockKiss() {
+      document.getElementById("unlockSection").style.display = "none";
+      document.getElementById("finalMessage").style.display = "block";
+      startHearts();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = Math.random() > 0.5 ? "❤️" : "✨";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (18 + Math.random() * 22) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
